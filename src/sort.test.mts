@@ -28,31 +28,27 @@ const arbitraryObjSortFn = (a: MyObj, b: MyObj) =>
 const expectedArbitraryObjOutput =
   arbitraryObjInput.toSorted(arbitraryObjSortFn);
 
-describe("bubble", () => {
+describe.each([
+  {
+    testType: "bubble",
+    sortFn: sort.bubble,
+  },
+  {
+    testType: "merge",
+    sortFn: sort.merge,
+  },
+  {
+    testType: "quick",
+    sortFn: sort.quick,
+  },
+])("$testType", ({ sortFn }) => {
   it("given an array of numbers, sorts from lowest to highest in value", () => {
     const expectedOutput = numbersArray.toSorted((a, b) => a - b);
-    expect(sort.bubble(numbersArray, (a, b) => a - b)).toStrictEqual(
-      expectedOutput,
-    );
+    expect(sortFn(numbersArray, (a, b) => a - b)).toStrictEqual(expectedOutput);
   });
 
   it("given a CompareFn, can sort any arbitrary type or object", () => {
-    expect(sort.bubble(arbitraryObjInput, arbitraryObjSortFn)).toStrictEqual(
-      expectedArbitraryObjOutput,
-    );
-  });
-});
-
-describe("merge", () => {
-  it("given an array of numbers, sorts from lowest to highest in value", () => {
-    const expectedOutput = numbersArray.toSorted((a, b) => a - b);
-    expect(sort.merge(numbersArray, (a, b) => a - b)).toStrictEqual(
-      expectedOutput,
-    );
-  });
-
-  it("given a CompareFn, can sort any arbitrary type or object", () => {
-    expect(sort.merge(arbitraryObjInput, arbitraryObjSortFn)).toStrictEqual(
+    expect(sortFn(arbitraryObjInput, arbitraryObjSortFn)).toStrictEqual(
       expectedArbitraryObjOutput,
     );
   });

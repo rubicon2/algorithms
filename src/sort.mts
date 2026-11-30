@@ -60,3 +60,15 @@ export function bubble<T>(input: T[], compareFn: CompareFn<T>): T[] {
 
   return bubbled;
 }
+
+export function quick<T>(input: T[], compareFn: CompareFn<T>): T[] {
+  if (input.length <= 1) return input;
+
+  const pivot: T = input[Math.floor(input.length / 2)];
+
+  const left = input.filter((v) => compareFn(v, pivot) < 0);
+  const middle = input.filter((v) => compareFn(v, pivot) === 0);
+  const right = input.filter((v) => compareFn(v, pivot) > 0);
+
+  return [...quick(left, compareFn), ...middle, ...quick(right, compareFn)];
+}
