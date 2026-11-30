@@ -1,0 +1,27 @@
+{
+  "name": "@rubicon2/algorithms",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "pnpm clean && pnpm tsc",
+    "build:watch": "pnpm clean && pnpm tsc --watch",
+    "clean": "rm -rf ./dist/*",
+    "lint": "pnpm biome check",
+    "lint:fix": "pnpm biome check --write",
+    "test": "pnpm vitest run",
+    "test:watch": "pnpm vitest",
+    "prepare": "pnpm lint && pnpm test && pnpm build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.30.3",
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.8",
+    "@tsconfig/node18": "^18.2.8",
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  }
+}
