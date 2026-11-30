@@ -32,3 +32,31 @@ export function merge<T>(input: T[], compareFn: CompareFn<T>): T[] {
   // There is a max number of function arguments allowed by javascript engine.
   return merged.concat(left.slice(li)).concat(right.slice(ri));
 }
+
+export function bubble<T>(input: T[], compareFn: CompareFn<T>): T[] {
+  if (input.length <= 1) return input;
+
+  const bubbled: T[] = [...input];
+  let orderChangedOnLastIteration: boolean = false;
+  let iterationCount = 0;
+
+  // Requires so many iterations, exceeds call stack if bubble is called recursively.
+  do {
+    iterationCount++;
+    orderChangedOnLastIteration = false;
+    // Each iteration, arr[i - iterationCount] gets sorted into the
+    // correct position, so we no longer need to worry about sorting it.
+    for (let i = 0; i < bubbled.length - iterationCount; i++) {
+      // We know input is at least two elements long, so ok.
+      const [left, right] = bubbled.slice(i, i + 2);
+      if (compareFn(left, right) > 0) {
+        orderChangedOnLastIteration = true;
+        const temp = left;
+        bubbled[i] = right;
+        bubbled[i + 1] = temp;
+      }
+    }
+  } while (orderChangedOnLastIteration);
+
+  return bubbled;
+}

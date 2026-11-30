@@ -1,33 +1,59 @@
 import { describe, expect, it } from "vitest";
 import * as sort from "./sort.mjs";
 
-describe("merge", () => {
+const numbersArray: number[] = [9, 0, 3, 2, -12, 7, 4, 1, -1, -19];
+
+/**
+ * Stuff for testing CompareFn
+ * and deeply nested values.
+ */
+
+interface MyObj {
+  nested: {
+    createdAt: Date;
+  };
+}
+
+const createMyObj = (date: Date) => ({ nested: { createdAt: date } });
+
+const inputLength = 10000;
+const arbitraryObjInput: MyObj[] = [];
+for (let i = 0; i < inputLength; i++) {
+  arbitraryObjInput.push(createMyObj(new Date(Date.now() * Math.random())));
+}
+
+const arbitraryObjSortFn = (a: MyObj, b: MyObj) =>
+  a.nested.createdAt.getTime() - b.nested.createdAt.getTime();
+
+const expectedArbitraryObjOutput =
+  arbitraryObjInput.toSorted(arbitraryObjSortFn);
+
+describe("bubble", () => {
   it("given an array of numbers, sorts from lowest to highest in value", () => {
-    const input = [9, 0, 3, 2, -12, 7, 4, 1, -1, -19];
-    const expectedOutput = input.toSorted((a, b) => a - b);
-    expect(sort.merge(input, (a, b) => a - b)).toStrictEqual(expectedOutput);
+    const expectedOutput = numbersArray.toSorted((a, b) => a - b);
+    expect(sort.bubble(numbersArray, (a, b) => a - b)).toStrictEqual(
+      expectedOutput,
+    );
   });
 
   it("given a CompareFn, can sort any arbitrary type or object", () => {
-    interface MyObj {
-      nested: {
-        createdAt: Date;
-      };
-    }
+    expect(sort.bubble(arbitraryObjInput, arbitraryObjSortFn)).toStrictEqual(
+      expectedArbitraryObjOutput,
+    );
+  });
+});
 
-    const createMyObj = (date: Date) => ({ nested: { createdAt: date } });
+describe("merge", () => {
+  it("given an array of numbers, sorts from lowest to highest in value", () => {
+    const expectedOutput = numbersArray.toSorted((a, b) => a - b);
+    expect(sort.merge(numbersArray, (a, b) => a - b)).toStrictEqual(
+      expectedOutput,
+    );
+  });
 
-    const inputLength = 1000;
-    const input: MyObj[] = [];
-    for (let i = 0; i < inputLength; i++) {
-      input.push(createMyObj(new Date(Date.now() * Math.random())));
-    }
-
-    const sortFn = (a: MyObj, b: MyObj) =>
-      a.nested.createdAt.getTime() - b.nested.createdAt.getTime();
-
-    const expectedOutput = input.toSorted(sortFn);
-
-    expect(sort.merge(input, sortFn)).toStrictEqual(expectedOutput);
+  it("given a CompareFn, can sort any arbitrary type or object", () => {
+    expect(sort.merge(arbitraryObjInput, arbitraryObjSortFn)).toStrictEqual(
+      expectedArbitraryObjOutput,
+    );
   });
 });
