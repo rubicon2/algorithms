@@ -61,6 +61,10 @@ describe.each([
     sortFn: sort.bubble,
   },
   {
+    testType: "insertion",
+    sortFn: sort.insertion,
+  },
+  {
     testType: "merge",
     sortFn: sort.merge,
   },
@@ -70,7 +74,7 @@ describe.each([
   },
 ])("$testType", ({ sortFn }) => {
   it("given an array of numbers, sorts from lowest to highest in value", () => {
-    const input: number[] = [9, 0, 3, 2, -12, 7, 4, 1, -1, -19];
+    const input: number[] = [9, 0, 3, 2, -12, 7, 4, 1, -1, -19, 27];
     const expectedOutput = input.toSorted(sortAsc);
     expect(sortFn(input, sortAsc)).toStrictEqual(expectedOutput);
   });

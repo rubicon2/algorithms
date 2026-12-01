@@ -1,3 +1,6 @@
+import type { LinkedListNode } from "./linkedList.mjs";
+import { LinkedList } from "./linkedList.mjs";
+
 /**
  * It is expected to return a negative value if the first
  * argument is less than the second argument, zero if
@@ -71,4 +74,41 @@ export function quick<T>(input: T[], compareFn: CompareFn<T>): T[] {
   const right = input.filter((v) => compareFn(v, pivot) > 0);
 
   return [...quick(left, compareFn), ...middle, ...quick(right, compareFn)];
+}
+
+export function insertion<T>(input: T[], compareFn: CompareFn<T>): T[] {
+  if (input.length <= 1) return input;
+
+  // Start off with the first element.
+  const sorted = new LinkedList([input[0]]);
+
+  // Loop from the second element, since list is initialized with first element.
+  inputLoop: for (let i = 1; i < input.length; i++) {
+    let currentNode: LinkedListNode<T> | null = sorted.head;
+    const currentValue = input[i];
+    // If currentValue is more than sorted value, go forwards through sorted until we find the insertion point.
+    do {
+      // Because everything in sorted is already sorted, we only need to
+      // check the next node is more then the one we want to insert.
+      if (compareFn(currentValue, currentNode.value) < 0) {
+        // If currentNode is head, but checking null instead so linter can understand.
+        if (currentNode.previous === null) {
+          sorted.prepend(currentValue);
+        } else {
+          sorted.insert(currentValue, currentNode.previous);
+        }
+        continue inputLoop;
+      }
+
+      if (currentNode.next === null) {
+        sorted.insert(currentValue, currentNode);
+        continue inputLoop;
+      }
+      currentNode = currentNode.next;
+    } while (currentNode !== null);
+    // If value wasn't prepended or inserted into list, will end up here.
+    sorted.append(currentValue);
+  }
+
+  return sorted.values();
 }
