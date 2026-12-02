@@ -49,7 +49,7 @@ const largeAscRandomizedNumbersArray: number[] =
 const largeDuplicatedValuesArray: number[] = [];
 for (let i = 0; i < GENERATED_INPUT_LENGTH; i++) {
   // So the array values will be either 0 or 1.
-  largeDuplicatedValuesArray.push(Math.floor(Math.random()));
+  largeDuplicatedValuesArray.push(i % 2);
 }
 
 const largeAscDuplicatedValuesArray: number[] =
