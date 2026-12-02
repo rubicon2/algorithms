@@ -11,6 +11,8 @@ type CompareFn<T> = (a: T, b: T) => number;
 export function merge<T>(input: T[], compareFn: CompareFn<T>): T[] {
   // Base case - input is length < 2, return.
   if (input.length <= 1) return input;
+  // Insertion sort is quicker with small inputs.
+  if (input.length <= 10) return insertion(input, compareFn);
 
   // Recursive case - split array into two and sort both sides.
   const middle = input.length / 2;
@@ -66,6 +68,8 @@ export function bubble<T>(input: T[], compareFn: CompareFn<T>): T[] {
 
 export function quick<T>(input: T[], compareFn: CompareFn<T>): T[] {
   if (input.length <= 1) return input;
+  // Insertion sort is quicker with small inputs.
+  if (input.length <= 10) return insertion(input, compareFn);
 
   const pivot: T = input[Math.floor(input.length / 2)];
 
